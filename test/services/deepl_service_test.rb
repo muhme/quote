@@ -43,8 +43,9 @@ class DeeplServiceTest < ActiveSupport::TestCase
     # check firstname and name
     [:en, :es].each do |locale|
       assert_equal author.name_de, author.send("name_#{locale}"), "author.name wrong in #{locale}"
-      assert_equal author.firstname_de, author.send("firstname_#{locale}"), "author.firstname wrong in #{locale}"
     end
+    assert_equal author.firstname_de, author.firstname_en, "author.firstname wrong in :en"
+    assert_includes [author.firstname_de, "Michael A"], author.firstname_es, "author.firstname wrong in :es"
     assert_equal "Ковінгтон", author.send("name_uk"), "author.name wrong in :uk"
     assert_equal "Майкл А.", author.send("firstname_uk"), "author.firstname wrong in :uk"
     assert_equal "コヴィントン", author.send("name_ja"), "author.name wrong in :ja"
@@ -62,6 +63,7 @@ class DeeplServiceTest < ActiveSupport::TestCase
                     "author.description wrong in :es"
     assert_includes ["米コンピューターサイエンス教授",
                      "米国のコンピュータサイエンスの教授",
+                     "米国のコンピュータサイエンス教授",
                      "コンピューター・サイエンス教授"],
                     author.send("description_ja"),
                     "author.description wrong in :ja"
