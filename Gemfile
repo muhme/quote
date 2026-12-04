@@ -49,7 +49,7 @@ gem "bootsnap", require: false
 gem "sassc-rails"
 
 # Required for Active Storage image variants; silences the boot warning and keeps variant support available.
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.0"
 
 # Use Puma as the app server
 gem 'puma'
