@@ -174,6 +174,7 @@ class QuotationsTest < ApplicationSystemTestCase
     check_page page, edit_quotation_url(id: 1), "h1", "Edit quote"
     fill_in "author", with: "Eva"
     click_on "Eva 10"
+    assert_selector "input#author.animated" # wait for author_selected to set the author before saving
     click_on "Save"
     check_this_page page, nil, "The quote has been updated."
     check_this_page page, nil, /Author:.*Eva 10/
@@ -432,6 +433,7 @@ class QuotationsTest < ApplicationSystemTestCase
     fill_in "author", with: "Eva"
     check_this_page page, "div", "Eva 10" # wait for autocompletion
     click_on "Eva 10"
+    assert_selector "input#author.animated" # wait for author_selected to set the author
     fill_in "category", with: "100"
     check_this_page page, "div", "1001_category" # wait for autocompletion
     click_on "1001_category"
