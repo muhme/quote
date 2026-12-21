@@ -23,17 +23,13 @@
 /public/images/pa
 /public/images/da
 # default avatar 0.png, avatars of fixtures users [1...5].png or those hard-wired referenced
-# in HTML [9|73|203|204|205].png are provided, test-generated avatars 6.png ... 21.png are ignored
-/public/images/ta/6.png
-/public/images/ta/7.png
-/public/images/ta/8.png
-/public/images/ta/10.png
-/public/images/ta/11.png
-/public/images/ta/12.png
-/public/images/ta/14.png
-/public/images/ta/16.png
-/public/images/ta/19.png
-/public/images/ta/21.png
+# in HTML [9|73|203|204|205].png are provided, all other test-generated avatars are ignored
+/public/images/ta/*
+!/public/images/ta/0.png
+!/public/images/ta/[1-5].png
+!/public/images/ta/9.png
+!/public/images/ta/73.png
+!/public/images/ta/20[3-5].png
 
 # hlu, Mar 16th 2018: as found on DigitalOcean production server
 .ruby-gemset
