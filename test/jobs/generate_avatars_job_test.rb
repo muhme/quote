@@ -24,9 +24,7 @@ class GenerateAvatarsJobTest < ActiveJob::TestCase
     # check Gravatar image 'test/fixtures/files/test_gravatar.png'
     avatar_path = AVATARS_DIR.join("#{users(:test_gravatar).id}.png")
     assert File.exist?(avatar_path)
-    # Gravatar return and following resize differs from upload, use values from once created 'public/images/ta/6.png'
-    assert_equal 3279, File.size(avatar_path)
-    assert_equal "ba6dd066a7173066b101c5edeabef53c", Digest::MD5.file(avatar_path).hexdigest
+    assert_test_gravatar File.binread(avatar_path)
 
     # have it running second time with already existing avatar dir
     GenerateAvatarsJob.perform_now

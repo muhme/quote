@@ -21,8 +21,8 @@ class AvatarServiceTest < ActiveSupport::TestCase
 
   test "generate Base64 avatar from email with existing Gravatar" do
     img = AvatarService::generate_base64_avatar_from_email(users(:test_gravatar).email)
-    assert_equal 4394, img.size
-    assert_equal "aa4034f06719904e40b0c745e8686139", Digest::MD5.hexdigest(img)
+    assert img.start_with?("data:image/png;base64,")
+    assert_test_gravatar Base64.decode64(img.delete_prefix("data:image/png;base64,"))
   end
 
   test "generate Base64 avatar returns nil for non-existing Gravatar" do

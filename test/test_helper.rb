@@ -32,6 +32,21 @@ class ActiveSupport::TestCase
     assert_response :missing
   end
 
+  # Gravatar may change the PNG encoding (metadata, compression) at any time, so compare the pixels
+  # of the downloaded image with the uploaded original 'test/fixtures/files/test_gravatar.png'
+  GRAVATAR_FIXTURE = Rails.root.join('test', 'fixtures', 'files', 'test_gravatar.png').freeze
+  GRAVATAR_MAX_DISTORTION = 0.02 # root mean squared error, 0.0 is identical
+
+  def assert_test_gravatar(blob)
+    require 'rmagick'
+    image = Magick::Image.from_blob(blob).first
+    assert_equal 'PNG', image.format
+    assert_equal [AVATAR_SIZE, AVATAR_SIZE], [image.columns, image.rows]
+    _, distortion = image.compare_channel(Magick::Image.read(GRAVATAR_FIXTURE).first,
+                                          Magick::RootMeanSquaredErrorMetric)
+    assert distortion < GRAVATAR_MAX_DISTORTION, "Gravatar differs from test_gravatar.png by #{distortion}"
+  end
+
   # test url/ is redirected to url
   def assert_trailing_slash(url)
     slashed_url = url + '/'
