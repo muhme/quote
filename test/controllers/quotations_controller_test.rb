@@ -100,6 +100,17 @@ class QuotationsControllerTest < ActionDispatch::IntegrationTest
     assert_not quotation.public
   end
 
+  test "clearing a selected author when creating a quotation uses the unknown author" do
+    login :first_user
+    post quotations_url,
+         params: { commit: "Save", author: "", quotation: { quotation: "A quote without attribution.",
+                                                           author_id: authors(:schiller).id, locale: "en" } }
+
+    quotation = Quotation.find_by!(quotation: "A quote without attribution.")
+    assert_redirected_to quotation_url(quotation)
+    assert_equal authors(:unknown), quotation.author
+  end
+
   test "should not create duplicated quote" do
     login :first_user
     post quotations_url,
@@ -143,6 +154,7 @@ class QuotationsControllerTest < ActionDispatch::IntegrationTest
     patch quotation_url(@quotation_one),
           params: { commit: "Save", quotation: { quotation: 'The early bird catches the worm', locale: "en" } }
     assert_redirected_to quotation_url @quotation_one
+    assert_equal authors(:one), @quotation_one.reload.author
     get '/logout'
     login :admin_user
     patch quotation_url(@quotation_one),
@@ -156,6 +168,16 @@ class QuotationsControllerTest < ActionDispatch::IntegrationTest
     patch quotation_url(@quotation_one), params: { commit: "Save", quotation: { quotation: '' } }
     assert_response :unprocessable_content # 422
     assert_match /1 fehler|1 error/i, @response.body
+  end
+
+  test "clearing a selected author when editing a quotation removes the attribution" do
+    login :first_user
+    patch quotation_url(@quotation_one),
+          params: { commit: "Save", author: "", quotation: { author_id: @quotation_one.author_id } }
+
+    assert_redirected_to quotation_url(@quotation_one)
+    assert_equal authors(:unknown), @quotation_one.reload.author
+    assert_equal I18n.t("quotations.update.updated"), flash[:notice]
   end
 
   test "Turbo POST update without :commit" do
