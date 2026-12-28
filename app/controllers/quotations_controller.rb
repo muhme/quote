@@ -140,8 +140,9 @@ class QuotationsController < ApplicationController
           # set Quotation.updated_at even if there are changes in associated categories
           @quotation.touch if categories_changed
           hint = t(".updated")
-          # give hint, e.g. if author autocomplete field is not completed
-          hint << " #{t(".author_unchanged", author: Author.find(@quotation.author_id).name)}" if @authors.count != 1
+          if params[:author].present? && @authors.count != 1
+            hint << " #{t(".author_unchanged", author: Author.find(@quotation.author_id).name)}"
+          end
           return redirect_to quotation_path(@quotation, locale: I18n.locale), notice: hint
         else
           render :edit, status: :unprocessable_content
@@ -268,6 +269,8 @@ class QuotationsController < ApplicationController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def quotation_params
+    # Clearing the visible search field leaves the previous selection in the hidden field.
+    params[:quotation][:author_id] = 0 if params[:author]&.blank?
     # source and source_link are optional and saved as NULL in database if blank
     params[:quotation][:source] = nil if params[:quotation][:source].blank?
     params[:quotation][:source_link] = nil if params[:quotation][:source_link].blank?
