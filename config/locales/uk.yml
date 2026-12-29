@@ -352,7 +352,12 @@ uk:
     show:
       author_link: Посилання на автора "%{author}"
       author_quotes: "(%{count} лапки)"
-      of_category: категорії "%{category}"
+      category_link:
+        few: Категорія "%{category}" (%{count} цитати)
+        many: Категорія "%{category}" (%{count} цитат)
+        one: Категорія "%{category}" (%{count} цитата)
+        other: Категорія "%{category}" (%{count} цитати)
+        zero: Категорія "%{category}" (%{count} цитат)
       of_user: користувача "%{user}"
       quotes_link: '%{count} Цитати автора "%{author}"'
     update:

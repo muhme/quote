@@ -1,12 +1,10 @@
 <%
-    # create a list of ordered categories with links and link titles with number of quotations
+    # create a list of ordered categories with links to categories detail page and number of quotations in link title
     categories = []
     @quotation.categories.i18n.order(:category).each do |r|
         categories[categories.length - 1] += ", " if categories.length > 0
-        i = r.quotation_ids.size
-        category = h(r.category)
-        categories << link_to(category, category_path(id: r.id),
-                        title: "#{i} #{t("g.quotes", count: i)} #{t(".of_category", category: category)}")
+        categories << link_to(h(r.category), category_path(id: r.id),
+                        title: t(".category_link", count: r.quotation_ids.size, category: r.category))
     end
 
     # link to authors detail page

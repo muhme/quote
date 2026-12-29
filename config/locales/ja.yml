@@ -332,7 +332,9 @@ ja:
     show:
       author_link: 著者へのリンク "%{author}"
       author_quotes: "「%{count}の引用」"
-      of_category: カテゴリ "%{category}"の。
+      category_link:
+        one: カテゴリ "%{category}" (%{count} 引用)
+        other: カテゴリ "%{category}" (%{count} 引用)
       of_user: ユーザー"%{user}"の。
       quotes_link: '%{count}著者"%{author}"からの引用です。'
     update:

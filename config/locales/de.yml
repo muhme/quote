@@ -332,7 +332,9 @@ de:
     show:
       author_link: Link zum Autor „%{author}”
       author_quotes: "(%{count} Zitate)"
-      of_category: der Kategorie „%{category}”
+      category_link:
+        one: Kategorie „%{category}” (%{count} Zitat)
+        other: Kategorie „%{category}” (%{count} Zitate)
       of_user: des Benutzeres „%{user}”
       quotes_link: "%{count} Zitate des Autors „%{author}”"
     update:
