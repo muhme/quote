@@ -5,7 +5,7 @@
         categories[categories.length - 1] += ", " if categories.length > 0
         i = r.quotation_ids.size
         category = h(r.category)
-        categories << link_to(category, {action: :list_by_category, category: r.id},
+        categories << link_to(category, category_path(id: r.id),
                         title: "#{i} #{t("g.quotes", count: i)} #{t(".of_category", category: category)}")
     end
 
