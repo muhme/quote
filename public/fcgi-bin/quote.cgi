@@ -12,8 +12,7 @@ my $READ_USER = $ENV{'QUOTE_READ_USER'}; # e.g. 'quote_production_read';
 my $USER_PASSWORD = $ENV{'QUOTE_READ_PASSWORD'};
 
 
-# Convert the four special characters ', ", ( and ). And remove all new lines and returns.
-# This is needed if we have to generate JavaScript code and to prevent incorrect syntax.
+# Escape quotes and parentheses for JavaScript and keep words separated across line breaks.
 sub convert_special_chars($) {
     my $array_pointer = shift;
 
@@ -23,8 +22,7 @@ sub convert_special_chars($) {
         $_ =~ s/\"/\&#34;/g;
         $_ =~ s/\(/\&#40;/g;
         $_ =~ s/\)/\&#41;/g;
-        $_ =~ s/\n//g;
-        $_ =~ s/\r//g;
+        $_ =~ s/[\r\n\x0b]+/ /g;
     }
     return
 }
