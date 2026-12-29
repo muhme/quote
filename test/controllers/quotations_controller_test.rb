@@ -55,6 +55,7 @@ class QuotationsControllerTest < ActionDispatch::IntegrationTest
   test "should show public quote" do
     get quotation_url id: @quotation_one
     assert_response :success
+    assert_select "#details a[href=?]", category_path(id: categories(:one), locale: :en), text: "public_category"
     login :first_user
     get quotation_url @quotation_one
     assert_response :success
