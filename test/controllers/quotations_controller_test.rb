@@ -21,6 +21,17 @@ class QuotationsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "index heading displays the search pattern as plain text" do
+    ["'", '"', ".", "A & B", "<em>quote</em>"].each do |pattern|
+      get quotations_url, params: { pattern: pattern }
+
+      assert_response :success
+      assert_select "h1" do |heading|
+        assert_includes heading.text, I18n.t("quotations.index.pattern", pattern: pattern)
+      end
+    end
+  end
+
   test "list_by_category method" do
     get '/quotations/list_by_category/1'
     assert_response :success
