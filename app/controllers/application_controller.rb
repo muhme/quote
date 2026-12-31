@@ -44,11 +44,17 @@ class ApplicationController < ActionController::Base
     end
   end
 
+  def set_noindex_header
+    response.headers["X-Robots-Tag"] = "noindex"
+  end
+
   # return true is the user is logged in and is an admin, or the owner
   # else returns false and redirect to forbidden
   #
   # action is :admin, :read, :update or :destroy
   def access?(action, obj)
+    set_noindex_header unless action == :read && obj&.public
+
     name = obj&.class&.name # default
     name = t("g.authors", count: 1) if name == "Author"
     name = t("g.quotes", count: 1) if name == "Quotation"
@@ -104,6 +110,8 @@ class ApplicationController < ActionController::Base
   # check user is logged in or set error message, redirect to forbidden url and return false
   # this ends in HTTP 403 and the forbidden page with the msg message set as error
   def logged_in?(msg)
+    set_noindex_header
+
     if current_user
       return true
     else

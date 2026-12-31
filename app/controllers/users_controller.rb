@@ -20,6 +20,7 @@
 #   . focusout from email field checks for Gravatar and copies a found Gravatar as users avatar image
 #
 class UsersController < ApplicationController
+  before_action :set_noindex_header, only: [:index, :edit, :update]
   before_action :set_user, only: [:edit, :update]
 
   # GET /users/new

@@ -14,6 +14,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   test "no index for non-registered" do
     get users_url
     assert_response :forbidden
+    assert_noindex
   end
 
   test "no index for non-admins" do
@@ -26,11 +27,13 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     login :admin_user
     get users_url
     assert_response :success
+    assert_noindex
   end
 
   test "should get new" do
     get new_user_url
     assert_response :success
+    assert_nil @response.headers["X-Robots-Tag"]
   end
 
   test "should create user" do
@@ -68,13 +71,16 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   test "not editing user entry w/o login" do
     get '/users/1/edit'
     assert_redirected_to root_url
+    assert_noindex
     follow_redirect!
+    assert_nil @response.headers["X-Robots-Tag"]
     assert_match(/Not logged in!/, @response.body)
   end
 
   test "should get edit" do
     login :first_user
     get '/users/current/edit'
+    assert_noindex
     assert_match(/Update User Entry/, @response.body)
   end
 

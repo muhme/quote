@@ -22,6 +22,7 @@ class StaticPagesController < ApplicationController
   end
 
   def forbidden
+    set_noindex_header
     render :status => :forbidden # 403
   end
 
