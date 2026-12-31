@@ -17,9 +17,11 @@ class CategoriesControllerTest < ActionDispatch::IntegrationTest
   test "should get index" do
     get categories_url
     assert_response :success
+    assert_nil @response.headers["X-Robots-Tag"]
     login :first_user
     get categories_url
     assert_response :success
+    assert_nil @response.headers["X-Robots-Tag"]
   end
 
   test "list_by_letter method" do
@@ -88,6 +90,7 @@ class CategoriesControllerTest < ActionDispatch::IntegrationTest
     login :first_user
     get new_category_url
     assert_response :success
+    assert_noindex
   end
 
   test "should create category with save" do
@@ -134,6 +137,7 @@ class CategoriesControllerTest < ActionDispatch::IntegrationTest
     login :first_user
     get edit_category_url @category_one
     assert_response :success
+    assert_noindex
     get '/logout'
     login :second_user
     get edit_category_url @category_one
@@ -296,6 +300,7 @@ class CategoriesControllerTest < ActionDispatch::IntegrationTest
     login :admin_user
     get categories_list_no_public_url
     assert_response :success
+    assert_noindex
   end
 
   test "list duplicates" do

@@ -18,11 +18,17 @@ class ActiveSupport::TestCase
          :params => { :user_session => { :login => username, :password => (username.to_s + "_password") } }
   end
 
+  def assert_noindex
+    assert_equal "noindex", @response.headers["X-Robots-Tag"]
+  end
+
   # doing first a redirect to /forbidden and gives second an 403 from there
   def assert_forbidden
     assert_response :redirect
+    assert_noindex
     follow_redirect!
     assert_response :forbidden
+    assert_noindex
   end
 
   # doing first a redirect to /not_found and gives second an 404 from there

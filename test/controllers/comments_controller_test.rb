@@ -114,6 +114,7 @@ class CommentsControllerTest < ActionDispatch::IntegrationTest
   test "list comments" do
     get comments_url
     assert_response :forbidden
+    assert_noindex
     get '/logout'
     login :first_user
     get comments_url
@@ -122,6 +123,7 @@ class CommentsControllerTest < ActionDispatch::IntegrationTest
     login :admin_user
     get comments_url
     assert_response :success
+    assert_noindex
   end
 
   # GET /comments/list_by_user/1

@@ -1,5 +1,6 @@
 class CommentsController < ApplicationController
   include ActionView::Helpers::TextHelper # for truncate()
+  before_action :set_noindex_header, only: [:index]
   before_action :set_comment, only: [:edit, :update, :destroy]
 
   # GET /comments only for admins
